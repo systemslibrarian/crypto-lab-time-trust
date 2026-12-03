@@ -57,6 +57,7 @@ export function renderReplayPanel(clock: ClockControl, scenario: Scenario, lab: 
     const truth = await serverCheck(scenario.replaySecret, request, trueSec, isReplay ? new Set([request.mac]) : honestCache);
     clear(server.resultHost);
     server.resultHost.append(
+      el('p', { class: 'readout' }, `Last delivery checked at server time ${fmtUtc(serverSec * 1000)}.`),
       resultBlock(
         r,
         truth.verdict,

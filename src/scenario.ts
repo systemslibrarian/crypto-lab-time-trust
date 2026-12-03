@@ -36,11 +36,12 @@ export interface Scenario {
 
 export async function buildScenario(): Promise<Scenario> {
   const certKeys = generateKeyPair();
+  const certName = 'demo.time-trust.example';
   const cert = createCertificate(
     {
       serial: 4097,
-      issuerCN: 'Time Trust Demo CA',
-      subjectCN: 'demo.time-trust.example',
+      issuerCN: certName,
+      subjectCN: certName,
       notBeforeMs: CERT_NOT_BEFORE_MS,
       notAfterMs: CERT_NOT_AFTER_MS,
     },

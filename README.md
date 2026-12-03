@@ -2,7 +2,7 @@
 
 **Clock-dependent security · RFC 5280 · RFC 7519 · RFC 6238**
 
-Real signature and MAC verification driven by a single movable clock, showing which security decisions silently depend on an input that cryptography cannot authenticate.
+Real signature and MAC verification alongside a simulated clock. Time-based decisions inherit the verifier’s local clock.
 
 🔗 **Live demo:** https://systemslibrarian.github.io/crypto-lab-time-trust/
 
@@ -12,7 +12,7 @@ Real signature and MAC verification driven by a single movable clock, showing wh
 
 Every verification in this demo is mathematically correct. The certificate signature is valid, the JWT's HMAC checks, the TOTP code is a genuine RFC 6238 code — and the security decision can still be **wrong**, because the clock lied. The one idea this lab exists to teach:
 
-> **Time is an unauthenticated input to authenticated systems.** A signature proves *who* signed a message and that it wasn't altered. It cannot prove what *"now"* is. Every check that compares a signed timestamp to a local clock inherits the trustworthiness of that clock — and the clock is not signed.
+> The signature authenticates the credential under its verification key. A check against the local clock additionally depends on that clock. The lab supplies its clock separately.
 
 The primitives are real, run in your browser, and are validated against RFC known-answer tests:
 
@@ -58,7 +58,7 @@ These are the failures the lab *demonstrates*, each against the real primitive:
 
 ## Real-World Usage
 
-The clock is load-bearing in TLS certificate validity (RFC 5280), JWT/OAuth `exp`/`nbf` (RFC 7519), TOTP authenticators (RFC 6238), Kerberos authenticator freshness (RFC 4120), AWS S3 presigned URLs and CDN signed URLs, and signed-cookie/session expiry. Documented incidents in this family include mass outages from expired certificates, JWT clock-skew authentication bugs, and replay windows created by generous skew tolerances. Plain NTP reduces drift but does not authenticate its packets; Network Time Security (NTS, RFC 8915) adds TLS key establishment and AEAD protection for client-server NTP exchanges. Roughtime provides cryptographically auditable time over a hostile network. None of them protects a verifier whose host or local clock is already compromised.
+The clock is load-bearing in TLS certificate validity (RFC 5280), JWT/OAuth `exp`/`nbf` (RFC 7519), TOTP authenticators (RFC 6238), Kerberos authenticator freshness (RFC 4120), AWS S3 presigned URLs and CDN signed URLs, and signed-cookie/session expiry. Documented incidents in this family include mass outages from expired certificates, JWT clock-skew authentication bugs, and replay windows created by generous skew tolerances. Plain NTP reduces drift but does not authenticate its packets; Network Time Security (NTS, RFC 8915) adds TLS key establishment and AEAD protection for client-server NTP exchanges. [Roughtime (RFC 10049)](https://www.rfc-editor.org/rfc/rfc10049.html) authenticates time reports and supports reporting inconsistencies under its trust assumptions. None of them protects a verifier whose host or local clock is already compromised.
 
 ## How to Run Locally
 
@@ -72,7 +72,7 @@ npm run test:a11y  # axe-core WCAG 2.1 AA gate, dark theme at desktop + 380px (n
 
 ## Related Demos
 
-- **[Chain of Trust](https://crypto-lab.systemslibrarian.dev/)** — full X.509 path building, name constraints, and revocation. The certificate panel here checks *only* validity dates and links out to that demo for everything else.
+- **[PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)** — full X.509 path building, name constraints, and revocation. The certificate panel here checks one Ed25519 self-signature and its validity dates.
 - **[Crypto Lab suite](https://crypto-lab.systemslibrarian.dev/)** — browser demos of real cryptography.
 
 ## Build & Verify
@@ -89,7 +89,7 @@ npm run test:a11y  # axe-core WCAG 2.1 AA gate, dark theme at desktop + 380px (n
 
 ## Performance
 
-Everything runs client-side. Each clock change re-runs a handful of Ed25519/HMAC verifications — well under a millisecond of real work per panel — so dragging the slider updates all six panels smoothly. No idle or decorative animation; the only motion is the step-through verifier, tied to a button.
+Everything runs client-side. Dragging updates the expiry displays and TOTP window. TOTP submissions and request deliveries use the current inputs when the learner submits them. A prior delivery stays labeled as a past result. No idle or decorative animation; the only motion is the step-through verifier, tied to a button.
 
 ---
 

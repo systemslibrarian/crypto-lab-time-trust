@@ -155,9 +155,9 @@
         <aside class="cl-hero-why" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
           <p class="cl-hero-why-text">
-            Certificates, tokens, and one-time codes all silently trust the clock — an input no
-            signature can authenticate. An attacker who controls time (NTP spoofing, a hypervisor, a
-            root shell) turns "expired" back into "valid" without breaking any cryptography at all.
+            Certificates, tokens and one-time codes can depend on the verifier’s clock. The signed
+            credentials in this lab authenticate their contents. The simulated local clock is a
+            separate input, so it can change an expiry decision while the signature remains valid.
           </p>
         </aside>
       </header>
@@ -168,8 +168,8 @@
           Every security check on this page is <strong>real</strong> — real Ed25519 signatures, real
           HMAC-SHA-256 tags, verified by code you can read. The one thing under your control is
           <strong>the clock</strong>. Drag it and watch verifiers change their minds about bytes that
-          never changed, because <strong>time is an unauthenticated input to authenticated
-          systems.</strong>
+          never changed, because <strong>the lab’s local clock is separate from the credentials
+          being verified.</strong>
         </p>
         <ul class="quickfacts">
           <li><strong>Real:</strong> the primitives and their verifiers (RFC known-answer tested).</li>
@@ -179,8 +179,9 @@
         <details>
           <summary>The longer framing (why this matters, and the two indicators to watch)</summary>
           <p class="card-intro">
-            Cryptography can prove <em>who</em> signed something and that it wasn't altered; it cannot
-            prove <em>when</em> "now" is. That gap is where every failure here lives. Throughout, two
+            A signature authenticates data under a trusted verification key. A time protocol can
+            authenticate a server’s signed report, while the verifier still needs a trustworthy
+            way to select and use a time source. Throughout, two
             indicators are kept deliberately separate: the
             <span class="chip chip-math is-ok">cryptographic result</span> (did the math check out?) and
             the <span class="chip chip-verdict">security verdict</span> (should we accept it?). When a
@@ -202,8 +203,10 @@
         <p class="card-intro">
           This is the whole design: <strong>one clock</strong>. The colored bars below are fixed
           validity windows — the certificate's, the token's, the URL's. They never move. Only the red
-          <strong>NOW</strong> cursor moves, and every verifier further down the page re-runs against
-          it the instant you drag.
+          <strong>NOW</strong> cursor moves. Expiry displays refresh with it. TOTP updates its
+          code and acceptance window and waits for a fresh submission to report a verdict.
+          Delivery results record the clock used at delivery. Moving the slider updates the
+          clock readouts for future deliveries.
         </p>
         <div id="clock-panel-body"></div>
       </section>
@@ -220,10 +223,10 @@
         </p>
         <div id="cert-panel-body"></div>
         <p class="scope-note">
-          <strong>What this isn't:</strong> full path validation. There is exactly one self-signed
-          certificate and only its validity dates are checked — chain building, name constraints, and
-          revocation are the job of the sibling
-          <a href="https://crypto-lab.systemslibrarian.dev/">Chain of Trust</a> demo.
+          The panel checks the Ed25519 signature and validity dates of one self-signed
+          certificate. Full path validation adds issuer and trust checks. See
+          <a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/">PKI Chain</a> for a
+          separate classroom model of path and policy checks.
         </p>
       </section>
 
@@ -291,6 +294,7 @@
         <p class="card-intro">
           Not all clock problems are equal. Sorting them is the point:
         </p>
+        <div class="comparison-scroll" role="region" aria-labelledby="close-h" tabindex="0">
         <table>
           <caption class="visually-hidden">Time failures and which technology addresses them</caption>
           <thead>
@@ -316,8 +320,10 @@
               <th scope="row">Needing a clock you can trust over a hostile network</th>
               <td><strong>Roughtime</strong></td>
               <td>
-                A cryptographically signed, auditable time source: a server that lies can be
-                <em>proven</em> to have lied. It raises the bar for a network attacker spoofing time.
+                <a href="https://www.rfc-editor.org/rfc/rfc10049.html">Roughtime (RFC 10049)</a>
+                authenticates server time reports and supports reporting incompatible signed
+                claims. Identifying a faulty server depends on the configured trusted keys,
+                server set and time assumptions.
               </td>
             </tr>
             <tr>
@@ -331,6 +337,7 @@
             </tr>
           </tbody>
         </table>
+        </div>
         <p class="scope-note">
           This demo is <strong>not</strong> an NTP or Roughtime implementation — those are named and
           linked, not built. The takeaway is diagnostic: better timekeeping narrows the honest-drift

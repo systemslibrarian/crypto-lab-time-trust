@@ -661,6 +661,15 @@ body {
 
 /* ---------- tables ---------- */
 
+#app .comparison-scroll {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+#app .comparison-scroll table {
+  min-inline-size: 28rem;
+}
+
 #app table {
   border-collapse: collapse;
   width: 100%;

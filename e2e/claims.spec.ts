@@ -12,6 +12,8 @@
  * Everything is read back out of the rendered DOM. Any uncaught page exception
  * or console error fails the test that provoked it.
  */
+import { X509Certificate } from 'node:crypto';
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test as base, type Page } from '@playwright/test';
 
 const test = base.extend<{ errors: string[] }>({
@@ -48,6 +50,39 @@ test('the closing lesson distinguishes plain NTP, NTS, and local-clock compromis
   await expect(closing).toContainText(
     'Neither protects a verifier whose host or local clock is already compromised',
   );
+});
+
+test('the classroom certificate is self-issued and its signature verifies', async ({ page }) => {
+  await open(page);
+  const dump = page.locator('[aria-label="certificate DER hex dump"]');
+  const hex = (await dump.textContent())!.trim();
+  const cert = new X509Certificate(Buffer.from(hex, 'hex'));
+  expect(cert.issuer).toBe(cert.subject);
+  expect(cert.verify(cert.publicKey)).toBe(true);
+});
+
+test('the closing comparison scrolls at 320px and labels historical delivery time', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await open(page);
+  const closing = page.locator('section[aria-labelledby="close-h"]');
+  const tableRegion = closing.locator('.comparison-scroll');
+  await tableRegion.focus();
+  await expect(tableRegion).toBeFocused();
+  expect(await tableRegion.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await expect(closing.getByRole('link', { name: 'Roughtime (RFC 10049)' })).toBeVisible();
+
+  const delivery = page.getByTestId('replay-server-B').getByText(/Last delivery checked at server time/);
+  const previous = await delivery.innerText();
+  await setClock(page, 25 * 3600);
+  await expect(delivery).toHaveText(previous);
+  await expect(page.getByTestId('cert-state')).toContainText('EXPIRED');
+
+  const axe = await new AxeBuilder({ page })
+    .include('section[aria-labelledby="close-h"]')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(axe.violations).toEqual([]);
 });
 
 /** Move the master clock to a signed offset in seconds from the demo epoch. */

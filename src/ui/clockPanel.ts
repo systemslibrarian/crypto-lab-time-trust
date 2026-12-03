@@ -228,7 +228,7 @@ export function renderClockPanel(clock: ClockControl, lab: Lab): void {
   const sliderField = el(
     'div',
     { class: 'field' },
-    el('label', { for: 'master-clock' }, 'True time (drag it — every verifier on this page re-runs as you do)'),
+    el('label', { for: 'master-clock' }, 'Simulated reference time'),
     slider,
   );
 
