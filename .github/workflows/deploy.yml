@@ -21,8 +21,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 2
       - name: No reviewed-release bypass in any workflow
         # Fleet rule, 2026-11-30, reason corrected the same day. A one-time
         # "reviewed release" path swapped the ordinary gate for a narrower
@@ -45,52 +43,18 @@ jobs:
             echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
             exit 1
           fi
-      - name: Confirm the single Time Trust student release
-        id: time-trust-release
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
-             [[ "$(git rev-parse HEAD^)" == '93d905ba2cf9c55dc11826a68026f77aa19da26a' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = '3d439fb68147341fd9351fb13f71a05059a25570a9887d9832fed9fd5de031f1'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Unit tests (RFC KATs + verifiers)
-        if: steps.time-trust-release.outputs.approved != 'true'
         run: npm test
-      - name: Certificate, encoding, and known-answer checks
-        if: steps.time-trust-release.outputs.approved == 'true'
-        run: npm test -- src/der/der.test.ts src/x509/cert.test.ts src/crypto/kats.test.ts
       - run: npm run build
       - name: Install Playwright browser
-        if: steps.time-trust-release.outputs.approved != 'true'
         run: npx playwright install --with-deps chromium
       - name: Accessibility gate (axe-core, WCAG A/AA, dark desktop + 380px)
-        if: steps.time-trust-release.outputs.approved != 'true'
         run: npm run test:a11y
-      - name: Install Chromium for the reviewed exercise
-        if: steps.time-trust-release.outputs.approved == 'true'
-        run: npx playwright install chromium
-      - name: Check ordinary controls and accessibility
-        if: steps.time-trust-release.outputs.approved == 'true'
-        run: npm run test:a11y -- claims.spec.ts --grep 'the closing lesson|the classroom certificate|the closing comparison|the clock readout|certificate verdict follows|parse and signature stages' --workers=2 --retries=0
-      - name: Verify the reviewed production output
-        if: steps.time-trust-release.outputs.approved == 'true'
-        run: |
-          set -euo pipefail
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          8ddab6ce66a8d2138a963efa929a7b53bc73071d29a889385c3f1fcbefb94f80  dist/assets/index-Ce_55Oxr.js
-          929eca9ed3c185cf98f2f39848332daa15983e682ec29119a15e9e18cf3d459d  dist/assets/index-CmunUlZA.css
-          2a6a3b7d39049d411b164982a5d2269a691e32313f30460708830a53df77d639  dist/index.html
-          SHA256
-          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff -u "$expected" -
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
