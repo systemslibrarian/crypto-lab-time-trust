@@ -1,0 +1,26 @@
+[
+  {
+    "citation": "D. M'Raihi, S. Machani, M. Pei, J. Rydell. TOTP: Time-Based One-Time Password Algorithm. RFC 6238, 2011.",
+    "doi": "10.17487/RFC6238",
+    "catalogId": "CL18603",
+    "checkedUtc": "2026-12-21",
+    "label": "Time-based one-time passwords",
+    "note": "The TOTP specification used in the clock-dependent authentication examples."
+  },
+  {
+    "citation": "D. Franke, D. Sibold, K. Teichel, M. Dansarie, R. Sundblad. Network Time Security for the Network Time Protocol. RFC 8915, 2020.",
+    "doi": "10.17487/RFC8915",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "label": "Authenticated network time",
+    "note": "The NTS specification in the lab’s clock-source comparison."
+  },
+  {
+    "label": "Certificate validity context",
+    "citation": "D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280, RFC Editor, 2008.",
+    "doi": "10.17487/RFC5280",
+    "catalogId": "CL21396",
+    "checkedUtc": "2026-12-21",
+    "note": "The X.509 profile for the certificate validity checks."
+  }
+]

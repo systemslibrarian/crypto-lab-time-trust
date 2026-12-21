@@ -1,0 +1,67 @@
+{
+  "checkedUtc": "2026-12-21T12:58:12.481643+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC6238",
+      "crossrefDoi": "10.17487/rfc6238",
+      "title": "TOTP: Time-Based One-Time Password Algorithm",
+      "authors": [
+        "D. M'Raihi",
+        "S. Machani",
+        "M. Pei",
+        "J. Rydell"
+      ],
+      "year": 2011,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc6238",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC6238",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc6238.txt",
+      "catalogId": "CL18603",
+      "catalogRowAtCheck": 43636,
+      "citation": "D. M'Raihi, S. Machani, M. Pei, J. Rydell. TOTP: Time-Based One-Time Password Algorithm. RFC 6238, 2011."
+    },
+    {
+      "doi": "10.17487/RFC8915",
+      "crossrefDoi": "10.17487/rfc8915",
+      "title": "Network Time Security for the Network Time Protocol",
+      "authors": [
+        "D. Franke",
+        "D. Sibold",
+        "K. Teichel",
+        "M. Dansarie",
+        "R. Sundblad"
+      ],
+      "year": 2020,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc8915",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8915",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc8915.txt",
+      "catalogId": null,
+      "catalogStatus": "Unresolved after bounded exact-DOI and official-source searches; no catalog identity assigned.",
+      "citation": "D. Franke, D. Sibold, K. Teichel, M. Dansarie, R. Sundblad. Network Time Security for the Network Time Protocol. RFC 8915, 2020."
+    },
+    {
+      "catalogId": "CL21396",
+      "catalogRowAtCheck": 46196,
+      "doi": "10.17487/RFC5280",
+      "crossrefDoi": "10.17487/rfc5280",
+      "title": "Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",
+      "authors": [
+        "D. Cooper",
+        "S. Santesson",
+        "S. Farrell",
+        "S. Boeyen",
+        "R. Housley",
+        "W. Polk"
+      ],
+      "year": 2008,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc5280",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC5280",
+      "sourceSectionsConsulted": "6",
+      "catalogIdentityStatus": "verified"
+    }
+  ]
+}

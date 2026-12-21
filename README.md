@@ -96,3 +96,15 @@ Everything runs client-side. Dragging updates the expiry displays and TOTP windo
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Time-based one-time passwords.** D. M'Raihi, S. Machani, M. Pei, J. Rydell. TOTP: Time-Based One-Time Password Algorithm. RFC 6238, 2011. [doi:10.17487/RFC6238](https://doi.org/10.17487/RFC6238). The TOTP specification used in the clock-dependent authentication examples.
+- **Authenticated network time.** D. Franke, D. Sibold, K. Teichel, M. Dansarie, R. Sundblad. Network Time Security for the Network Time Protocol. RFC 8915, 2020. [doi:10.17487/RFC8915](https://doi.org/10.17487/RFC8915). The NTS specification in the lab’s clock-source comparison.
+- **Certificate validity context.** D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280, RFC Editor, 2008. [doi:10.17487/RFC5280](https://doi.org/10.17487/RFC5280). The X.509 profile for the certificate validity checks.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
