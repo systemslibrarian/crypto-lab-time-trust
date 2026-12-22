@@ -22,5 +22,21 @@
     "catalogId": "CL21396",
     "checkedUtc": "2026-12-21",
     "note": "The X.509 profile for the certificate validity checks."
+  },
+  {
+    "label": "JWT time claims",
+    "citation": "M. Jones, J. Bradley, N. Sakimura. JSON Web Token (JWT). RFC 7519, RFC Editor, 2015.",
+    "doi": "10.17487/RFC7519",
+    "catalogId": "CL27397",
+    "checkedUtc": "2026-12-22",
+    "note": "Defines the expiration and not-before claims used by the clock-skew comparison, including their dependence on the verifier’s current time."
+  },
+  {
+    "label": "HOTP construction and vectors",
+    "citation": "D. M'Raihi, M. Bellare, F. Hoornaert, D. Naccache, O. Ranen. HOTP: An HMAC-Based One-Time Password Algorithm. RFC 4226, RFC Editor, 2005.",
+    "doi": "10.17487/RFC4226",
+    "catalogId": null,
+    "checkedUtc": "2026-12-22",
+    "note": "Defines the counter-based HMAC and dynamic-truncation construction underlying TOTP, plus the Appendix D values used by the existing known-answer tests."
   }
 ]

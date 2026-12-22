@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T12:58:12.481643+00:00",
+  "checkedUtc": "2026-12-22T00:25:50.635928+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -62,6 +62,52 @@
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC5280",
       "sourceSectionsConsulted": "6",
       "catalogIdentityStatus": "verified"
+    },
+    {
+      "doi": "10.17487/RFC7519",
+      "crossrefDoi": "10.17487/rfc7519",
+      "title": "JSON Web Token (JWT)",
+      "authors": [
+        "M. Jones",
+        "J. Bradley",
+        "N. Sakimura"
+      ],
+      "editors": [],
+      "year": 2015,
+      "publisher": "RFC Editor",
+      "citation": "M. Jones, J. Bradley, N. Sakimura. JSON Web Token (JWT). RFC 7519, RFC Editor, 2015.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc7519",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC7519",
+      "catalogId": "CL27397",
+      "checkedUtc": "2026-12-22T00:25:50.635786+00:00",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc7519.html",
+      "editionNote": "May 2015 Standards Track RFC. Sections 4.1.4–4.1.5 define expiration, not-before and the allowance for small clock skew.",
+      "catalogRowAtCheck": 53202,
+      "catalogIdentityStatus": "Previously verified exact-DOI catalog identity retained; the catalog was not independently re-reviewed in this batch."
+    },
+    {
+      "doi": "10.17487/RFC4226",
+      "crossrefDoi": "10.17487/rfc4226",
+      "title": "HOTP: An HMAC-Based One-Time Password Algorithm",
+      "authors": [
+        "D. M'Raihi",
+        "M. Bellare",
+        "F. Hoornaert",
+        "D. Naccache",
+        "O. Ranen"
+      ],
+      "editors": [],
+      "year": 2005,
+      "publisher": "RFC Editor",
+      "citation": "D. M'Raihi, M. Bellare, F. Hoornaert, D. Naccache, O. Ranen. HOTP: An HMAC-Based One-Time Password Algorithm. RFC 4226, RFC Editor, 2005.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc4226",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC4226",
+      "catalogId": null,
+      "checkedUtc": "2026-12-22T00:25:50.635923+00:00",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc4226.html",
+      "editionNote": "December 2005 Informational RFC. Cited for the HOTP construction and Appendix D conformance values; RFC 6238 defines the time-based adaptation.",
+      "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred."
     }
-  ]
+  ],
+  "enrichmentScope": "Add directly relevant protocol, construction and secure-implementation references for existing lab panels; preserve prior citations, application behavior and rollout acceptance states."
 }

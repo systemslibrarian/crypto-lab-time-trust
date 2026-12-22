@@ -104,6 +104,8 @@ Everything runs client-side. Dragging updates the expiry displays and TOTP windo
 - **Time-based one-time passwords.** D. M'Raihi, S. Machani, M. Pei, J. Rydell. TOTP: Time-Based One-Time Password Algorithm. RFC 6238, 2011. [doi:10.17487/RFC6238](https://doi.org/10.17487/RFC6238). The TOTP specification used in the clock-dependent authentication examples.
 - **Authenticated network time.** D. Franke, D. Sibold, K. Teichel, M. Dansarie, R. Sundblad. Network Time Security for the Network Time Protocol. RFC 8915, 2020. [doi:10.17487/RFC8915](https://doi.org/10.17487/RFC8915). The NTS specification in the lab’s clock-source comparison.
 - **Certificate validity context.** D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280, RFC Editor, 2008. [doi:10.17487/RFC5280](https://doi.org/10.17487/RFC5280). The X.509 profile for the certificate validity checks.
+- **JWT time claims.** M. Jones, J. Bradley, N. Sakimura. JSON Web Token (JWT). RFC 7519, RFC Editor, 2015. [doi:10.17487/RFC7519](https://doi.org/10.17487/RFC7519). Defines the expiration and not-before claims used by the clock-skew comparison, including their dependence on the verifier’s current time.
+- **HOTP construction and vectors.** D. M'Raihi, M. Bellare, F. Hoornaert, D. Naccache, O. Ranen. HOTP: An HMAC-Based One-Time Password Algorithm. RFC 4226, RFC Editor, 2005. [doi:10.17487/RFC4226](https://doi.org/10.17487/RFC4226). Defines the counter-based HMAC and dynamic-truncation construction underlying TOTP, plus the Appendix D values used by the existing known-answer tests.
 
 <!-- END GENERATED FURTHER READING -->
 
