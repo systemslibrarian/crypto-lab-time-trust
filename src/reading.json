@@ -61,6 +61,6 @@
     "doi": "10.14722/ndss.2018.23231",
     "catalogId": "CL24552",
     "checkedUtc": "2026-12-23",
-    "note": "Explains why time-shifting attacks on NTP remain possible even when every NTP message is authenticated, and builds a client that queries many servers and discards suspicious answers, the gap between authenticated time and a trustworthy clock that the closing comparison draws."
+    "note": "Notes that time-shifting attacks on NTP remain possible even when every NTP message is encrypted and authenticated, and builds a client that queries many servers and discards suspicious answers, the gap between authenticated time and a trustworthy clock that the closing comparison draws."
   }
 ]
