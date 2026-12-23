@@ -7,6 +7,7 @@ import { Lab } from './ui/lab';
 import { renderJwtPanel } from './ui/jwtPanel';
 import { renderNodesPanel } from './ui/nodesPanel';
 import { renderReplayPanel } from './ui/replayPanel';
+import { trackExhibitStrip } from './ui/strip';
 import { renderTotpPanel } from './ui/totpPanel';
 import { renderUrlPanel } from './ui/urlPanel';
 
@@ -23,6 +24,8 @@ async function main(): Promise<void> {
   renderNodesPanel(clock, scenario, lab);
   renderClockPanel(clock, lab);
 }
+
+trackExhibitStrip();
 
 void main().catch((err) => {
   byId('clock-panel-body').textContent = `Failed to initialize the lab: ${String(err)}`;
