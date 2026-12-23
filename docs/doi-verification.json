@@ -107,6 +107,60 @@
       "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc4226.html",
       "editionNote": "December 2005 Informational RFC. Cited for the HOTP construction and Appendix D conformance values; RFC 6238 defines the time-based adaptation.",
       "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred."
+    },
+    {
+      "doi": "10.1145/358722.358740",
+      "title": "Timestamps in key distribution protocols",
+      "authors": [
+        "Dorothy E. Denning",
+        "Giovanni Maria Sacco"
+      ],
+      "year": 1981,
+      "venue": "Communications of the ACM",
+      "volume": "24",
+      "issue": "8",
+      "pages": "533-536",
+      "publisher": "Association for Computing Machinery",
+      "catalogId": null,
+      "catalogStatus": "Not found in the Master Catalog by DOI or title.",
+      "citation": "D. E. Denning, G. M. Sacco. Timestamps in Key Distribution Protocols. Communications of the ACM 24(8), 1981.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/358722.358740"
+    },
+    {
+      "doi": "10.14722/ndss.2016.23090",
+      "title": "Attacking the Network Time Protocol",
+      "authors": [
+        "Aanchal Malhotra",
+        "Isaac E. Cohen",
+        "Erik Brakke",
+        "Sharon Goldberg"
+      ],
+      "year": 2016,
+      "venue": "Network and Distributed System Security Symposium (NDSS)",
+      "publisher": "Internet Society",
+      "catalogId": "EP2015-1020",
+      "citation": "A. Malhotra, I. E. Cohen, E. Brakke, S. Goldberg. Attacking the Network Time Protocol. Network and Distributed System Security Symposium (NDSS), Internet Society, 2016.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.14722/ndss.2016.23090",
+      "editionNote": "The Master Catalog row carries the 2015 IACR ePrint year; the DOI names the NDSS 2016 proceedings version, the year OpenAlex gives. Title and authors agree."
+    },
+    {
+      "doi": "10.14722/ndss.2018.23231",
+      "title": "Preventing (Network) Time Travel with Chronos",
+      "authors": [
+        "Omer Deutsch",
+        "Neta Rozen-Schiff",
+        "Danny Dolev",
+        "Michael Schapira"
+      ],
+      "year": 2018,
+      "venue": "Network and Distributed System Security Symposium (NDSS)",
+      "publisher": "Internet Society",
+      "catalogId": "CL24552",
+      "citation": "O. Deutsch, N. Rozen-Schiff, D. Dolev, M. Schapira. Preventing (Network) Time Travel with Chronos. Network and Distributed System Security Symposium (NDSS), Internet Society, 2018.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.14722/ndss.2018.23231"
     }
   ],
   "enrichmentScope": "Add directly relevant protocol, construction and secure-implementation references for existing lab panels; preserve prior citations, application behavior and rollout acceptance states."

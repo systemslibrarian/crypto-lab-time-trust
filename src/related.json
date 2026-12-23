@@ -1,0 +1,22 @@
+[
+  {
+    "id": "pki-chain",
+    "title": "PKI Chain"
+  },
+  {
+    "id": "kerberos",
+    "title": "Kerberos v5"
+  },
+  {
+    "id": "jwt-forge",
+    "title": "JWT Forge"
+  },
+  {
+    "id": "chain-of-trust",
+    "title": "Chain of Trust"
+  },
+  {
+    "id": "webauthn",
+    "title": "WebAuthn"
+  }
+]

@@ -70,11 +70,6 @@ npm run build      # typecheck + production build
 npm run test:a11y  # axe-core WCAG 2.1 AA gate, dark theme at desktop + 380px (needs: npx playwright install chromium)
 ```
 
-## Related Demos
-
-- **[PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)** — full X.509 path building, name constraints, and revocation. The certificate panel here checks one Ed25519 self-signature and its validity dates.
-- **[Crypto Lab suite](https://crypto-lab.systemslibrarian.dev/)** — browser demos of real cryptography.
-
 ## Build & Verify
 
 - **102 unit tests** (Vitest), of which **42 are spec known-answer tests**:
@@ -101,12 +96,29 @@ Everything runs client-side. Dragging updates the expiry displays and TOTP windo
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Time-based one-time passwords.** D. M'Raihi, S. Machani, M. Pei, J. Rydell. TOTP: Time-Based One-Time Password Algorithm. RFC 6238, 2011. [doi:10.17487/RFC6238](https://doi.org/10.17487/RFC6238). The TOTP specification used in the clock-dependent authentication examples.
 - **Authenticated network time.** D. Franke, D. Sibold, K. Teichel, M. Dansarie, R. Sundblad. Network Time Security for the Network Time Protocol. RFC 8915, 2020. [doi:10.17487/RFC8915](https://doi.org/10.17487/RFC8915). The NTS specification in the lab’s clock-source comparison.
 - **Certificate validity context.** D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280, RFC Editor, 2008. [doi:10.17487/RFC5280](https://doi.org/10.17487/RFC5280). The X.509 profile for the certificate validity checks.
 - **JWT time claims.** M. Jones, J. Bradley, N. Sakimura. JSON Web Token (JWT). RFC 7519, RFC Editor, 2015. [doi:10.17487/RFC7519](https://doi.org/10.17487/RFC7519). Defines the expiration and not-before claims used by the clock-skew comparison, including their dependence on the verifier’s current time.
 - **HOTP construction and vectors.** D. M'Raihi, M. Bellare, F. Hoornaert, D. Naccache, O. Ranen. HOTP: An HMAC-Based One-Time Password Algorithm. RFC 4226, RFC Editor, 2005. [doi:10.17487/RFC4226](https://doi.org/10.17487/RFC4226). Defines the counter-based HMAC and dynamic-truncation construction underlying TOTP, plus the Appendix D values used by the existing known-answer tests.
+- **Timestamps against replay.** D. E. Denning, G. M. Sacco. Timestamps in Key Distribution Protocols. Communications of the ACM 24(8), 1981. [doi:10.1145/358722.358740](https://doi.org/10.1145/358722.358740). Shows that timestamps in key distribution protocols prevent replays of compromised keys, the freshness check that the replay-cache exhibit runs on three servers whose clocks disagree.
+- **Time-shifting attacks on NTP.** A. Malhotra, I. E. Cohen, E. Brakke, S. Goldberg. Attacking the Network Time Protocol. Network and Distributed System Security Symposium (NDSS), Internet Society, 2016. [doi:10.14722/ndss.2016.23090](https://doi.org/10.14722/ndss.2016.23090). Shows how on-path and off-path network attackers can exploit unauthenticated NTP traffic to shift a client's clock or stop it from synchronizing, a network route to the rolled-back verifier clock of the certificate and signed-URL exhibits.
+- **Time-shifting despite authenticated time.** O. Deutsch, N. Rozen-Schiff, D. Dolev, M. Schapira. Preventing (Network) Time Travel with Chronos. Network and Distributed System Security Symposium (NDSS), Internet Society, 2018. [doi:10.14722/ndss.2018.23231](https://doi.org/10.14722/ndss.2018.23231). Explains why time-shifting attacks on NTP remain possible even when every NTP message is authenticated, and builds a client that queries many servers and discards suspicious answers, the gap between authenticated time and a trustworthy clock that the closing comparison draws.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
+- [Kerberos v5](https://systemslibrarian.github.io/crypto-lab-kerberos/)
+- [JWT Forge](https://systemslibrarian.github.io/crypto-lab-jwt-forge/)
+- [Chain of Trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/)
+- [WebAuthn](https://systemslibrarian.github.io/crypto-lab-webauthn/)
+
+<!-- END GENERATED RELATED DEMOS -->

@@ -351,17 +351,35 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Specifications and original publications for the constructions and implementation interfaces used in this lab.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>Time-based one-time passwords.</strong> D. M&#39;Raihi, S. Machani, M. Pei, J. Rydell. TOTP: Time-Based One-Time Password Algorithm. RFC 6238, 2011. <a href="https://doi.org/10.17487/RFC6238" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6238</a>. The TOTP specification used in the clock-dependent authentication examples.</li>
-      <li role="listitem"><strong>Authenticated network time.</strong> D. Franke, D. Sibold, K. Teichel, M. Dansarie, R. Sundblad. Network Time Security for the Network Time Protocol. RFC 8915, 2020. <a href="https://doi.org/10.17487/RFC8915" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8915</a>. The NTS specification in the lab’s clock-source comparison.</li>
-      <li role="listitem"><strong>Certificate validity context.</strong> D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280, RFC Editor, 2008. <a href="https://doi.org/10.17487/RFC5280" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5280</a>. The X.509 profile for the certificate validity checks.</li>
-      <li role="listitem"><strong>JWT time claims.</strong> M. Jones, J. Bradley, N. Sakimura. JSON Web Token (JWT). RFC 7519, RFC Editor, 2015. <a href="https://doi.org/10.17487/RFC7519" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7519</a>. Defines the expiration and not-before claims used by the clock-skew comparison, including their dependence on the verifier’s current time.</li>
-      <li role="listitem"><strong>HOTP construction and vectors.</strong> D. M&#39;Raihi, M. Bellare, F. Hoornaert, D. Naccache, O. Ranen. HOTP: An HMAC-Based One-Time Password Algorithm. RFC 4226, RFC Editor, 2005. <a href="https://doi.org/10.17487/RFC4226" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC4226</a>. Defines the counter-based HMAC and dynamic-truncation construction underlying TOTP, plus the Appendix D values used by the existing known-answer tests.</li>
+      <li><strong>Time-based one-time passwords.</strong> D. M&#39;Raihi, S. Machani, M. Pei, J. Rydell. TOTP: Time-Based One-Time Password Algorithm. RFC 6238, 2011. <a href="https://doi.org/10.17487/RFC6238" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6238</a>. The TOTP specification used in the clock-dependent authentication examples.</li>
+      <li><strong>Authenticated network time.</strong> D. Franke, D. Sibold, K. Teichel, M. Dansarie, R. Sundblad. Network Time Security for the Network Time Protocol. RFC 8915, 2020. <a href="https://doi.org/10.17487/RFC8915" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8915</a>. The NTS specification in the lab’s clock-source comparison.</li>
+      <li><strong>Certificate validity context.</strong> D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280, RFC Editor, 2008. <a href="https://doi.org/10.17487/RFC5280" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5280</a>. The X.509 profile for the certificate validity checks.</li>
+      <li><strong>JWT time claims.</strong> M. Jones, J. Bradley, N. Sakimura. JSON Web Token (JWT). RFC 7519, RFC Editor, 2015. <a href="https://doi.org/10.17487/RFC7519" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7519</a>. Defines the expiration and not-before claims used by the clock-skew comparison, including their dependence on the verifier’s current time.</li>
+      <li><strong>HOTP construction and vectors.</strong> D. M&#39;Raihi, M. Bellare, F. Hoornaert, D. Naccache, O. Ranen. HOTP: An HMAC-Based One-Time Password Algorithm. RFC 4226, RFC Editor, 2005. <a href="https://doi.org/10.17487/RFC4226" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC4226</a>. Defines the counter-based HMAC and dynamic-truncation construction underlying TOTP, plus the Appendix D values used by the existing known-answer tests.</li>
+      <li><strong>Timestamps against replay.</strong> D. E. Denning, G. M. Sacco. Timestamps in Key Distribution Protocols. Communications of the ACM 24(8), 1981. <a href="https://doi.org/10.1145/358722.358740" target="_blank" rel="noopener noreferrer">doi:10.1145/358722.358740</a>. Shows that timestamps in key distribution protocols prevent replays of compromised keys, the freshness check that the replay-cache exhibit runs on three servers whose clocks disagree.</li>
+      <li><strong>Time-shifting attacks on NTP.</strong> A. Malhotra, I. E. Cohen, E. Brakke, S. Goldberg. Attacking the Network Time Protocol. Network and Distributed System Security Symposium (NDSS), Internet Society, 2016. <a href="https://doi.org/10.14722/ndss.2016.23090" target="_blank" rel="noopener noreferrer">doi:10.14722/ndss.2016.23090</a>. Shows how on-path and off-path network attackers can exploit unauthenticated NTP traffic to shift a client&#39;s clock or stop it from synchronizing, a network route to the rolled-back verifier clock of the certificate and signed-URL exhibits.</li>
+      <li><strong>Time-shifting despite authenticated time.</strong> O. Deutsch, N. Rozen-Schiff, D. Dolev, M. Schapira. Preventing (Network) Time Travel with Chronos. Network and Distributed System Security Symposium (NDSS), Internet Society, 2018. <a href="https://doi.org/10.14722/ndss.2018.23231" target="_blank" rel="noopener noreferrer">doi:10.14722/ndss.2018.23231</a>. Explains why time-shifting attacks on NTP remain possible even when every NTP message is authenticated, and builds a client that queries many servers and discards suspicious answers, the gap between authenticated time and a trustworthy clock that the closing comparison draws.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/">PKI Chain</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-kerberos/">Kerberos v5</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-jwt-forge/">JWT Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-chain-of-trust/">Chain of Trust</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-webauthn/">WebAuthn</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer">
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>

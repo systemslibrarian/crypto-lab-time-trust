@@ -38,5 +38,29 @@
     "catalogId": null,
     "checkedUtc": "2026-12-22",
     "note": "Defines the counter-based HMAC and dynamic-truncation construction underlying TOTP, plus the Appendix D values used by the existing known-answer tests."
+  },
+  {
+    "label": "Timestamps against replay",
+    "citation": "D. E. Denning, G. M. Sacco. Timestamps in Key Distribution Protocols. Communications of the ACM 24(8), 1981.",
+    "doi": "10.1145/358722.358740",
+    "catalogId": null,
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that timestamps in key distribution protocols prevent replays of compromised keys, the freshness check that the replay-cache exhibit runs on three servers whose clocks disagree."
+  },
+  {
+    "label": "Time-shifting attacks on NTP",
+    "citation": "A. Malhotra, I. E. Cohen, E. Brakke, S. Goldberg. Attacking the Network Time Protocol. Network and Distributed System Security Symposium (NDSS), Internet Society, 2016.",
+    "doi": "10.14722/ndss.2016.23090",
+    "catalogId": "EP2015-1020",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows how on-path and off-path network attackers can exploit unauthenticated NTP traffic to shift a client's clock or stop it from synchronizing, a network route to the rolled-back verifier clock of the certificate and signed-URL exhibits."
+  },
+  {
+    "label": "Time-shifting despite authenticated time",
+    "citation": "O. Deutsch, N. Rozen-Schiff, D. Dolev, M. Schapira. Preventing (Network) Time Travel with Chronos. Network and Distributed System Security Symposium (NDSS), Internet Society, 2018.",
+    "doi": "10.14722/ndss.2018.23231",
+    "catalogId": "CL24552",
+    "checkedUtc": "2026-12-23",
+    "note": "Explains why time-shifting attacks on NTP remain possible even when every NTP message is authenticated, and builds a client that queries many servers and discards suspicious answers, the gap between authenticated time and a trustworthy clock that the closing comparison draws."
   }
 ]
