@@ -86,12 +86,6 @@ npm run test:a11y  # axe-core WCAG 2.1 AA gate, dark theme at desktop + 380px (n
 
 Everything runs client-side. Dragging updates the expiry displays and TOTP window. TOTP submissions and request deliveries use the current inputs when the learner submits them. A prior delivery stays labeled as a past result. No idle or decorative animation; the only motion is the step-through verifier, tied to a button.
 
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -122,3 +116,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [WebAuthn](https://systemslibrarian.github.io/crypto-lab-webauthn/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

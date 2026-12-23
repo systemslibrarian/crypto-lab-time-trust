@@ -141,6 +141,7 @@
     else dedupeBanner();
   })();
 </script>
+    <div class="page-column">
     <main id="app">
       <header class="cl-hero">
         <div class="cl-hero-main">
@@ -161,6 +162,17 @@
           </p>
         </aside>
       </header>
+
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#cert-panel"><span class="exhibit-strip-num" aria-hidden="true">01</span> Certificate validity</a></li>
+          <li><a class="exhibit-strip-item" href="#jwt-panel"><span class="exhibit-strip-num" aria-hidden="true">02</span> JWT split-brain</a></li>
+          <li><a class="exhibit-strip-item" href="#totp-panel"><span class="exhibit-strip-num" aria-hidden="true">03</span> TOTP acceptance window</a></li>
+          <li><a class="exhibit-strip-item" href="#url-panel"><span class="exhibit-strip-num" aria-hidden="true">04</span> Signed URL — whose clock?</a></li>
+          <li><a class="exhibit-strip-item" href="#replay-panel"><span class="exhibit-strip-num" aria-hidden="true">05</span> Replay cache across skewed clocks</a></li>
+          <li><a class="exhibit-strip-item" href="#nodes-panel"><span class="exhibit-strip-num" aria-hidden="true">06</span> Distributed nodes, one token</a></li>
+        </ol>
+      </nav>
 
       <section class="card" aria-labelledby="intro-h" id="intro-panel">
         <h2 id="intro-h">What is this?</h2>
@@ -384,6 +396,7 @@
 <footer class="scripture-footer">
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
+    </div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>
