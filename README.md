@@ -43,7 +43,30 @@ The primitives are real, run in your browser, and are validated against RFC know
 
 ## Live Demo
 
-At https://systemslibrarian.github.io/crypto-lab-time-trust/ you can drag one clock and watch six real verifiers change their decisions about bytes that never change; force a JWT split-brain; widen a TOTP band until a replay fits; resurrect an expired signed URL by rolling a server clock back; and replay a captured request through the one server whose clock still trusts it.
+At https://systemslibrarian.github.io/crypto-lab-time-trust/ you can drag one clock and watch six real verifiers change their decisions about bytes that never change; force a JWT split-brain; widen a TOTP band until a replay fits; resurrect an expired signed URL by rolling a server clock back; and replay a captured request through the one server whose clock still trusts it. The [Challenge](#challenge-whose-clock-accepts) asks for a Python program that predicts which wrong clocks accept.
+
+## Challenge: Whose Clock Accepts?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-time-trust/#challenge) lets students write and run Python in the page. It has one exercise, at beginner level.
+
+| The program receives | It must return |
+| --- | --- |
+| one true time and eight checks of certificates, JWTs and TOTP codes, each with the error of the verifier's clock | a list of eight answers, in the order of the checks: `True` if the verifier accepts |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then makes every credential and checks it with the same verifiers as the exhibits, each at its own wrong clock.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It adds the error to the true time, and then uses the rule of each kind: the edges of a certificate, the leeway of a JWT, and whole time steps for a TOTP code. |
+| The starter, which answers `False` for every check | none | In every game at least two checks accept. |
+| A program that uses the true time | none | Every game has a check in which the verifier's wrong clock decides otherwise. |
+| The best guess without the times | 1 in 187 | The answers are drawn first, and the 187 possible lists are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. All credentials are genuine, so only the clock decides.
+
+The rules of the game are in `src/challenge/whose-clock-accepts.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `time-trust-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else, so it signs the certificates with HMAC-SHA-256 instead of Ed25519. Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -65,14 +88,14 @@ The clock is load-bearing in TLS certificate validity (RFC 5280), JWT/OAuth `exp
 ```bash
 npm install
 npm run dev        # Vite dev server
-npm test           # 102 unit tests (RFC KATs + verifiers)
+npm test           # Python kit tests, then the unit tests (RFC KATs + verifiers + Challenge)
 npm run build      # typecheck + production build
 npm run test:a11y  # axe-core WCAG 2.1 AA gate, dark theme at desktop + 380px (needs: npx playwright install chromium)
 ```
 
 ## Build & Verify
 
-- **102 unit tests** (Vitest), of which **42 are spec known-answer tests**:
+- **102 unit tests** (Vitest) of the exhibits, of which **42 are spec known-answer tests**:
   - Ed25519 — RFC 8032 §7.1 TEST 1–3 (`src/crypto/kats.test.ts`) ×3
   - HMAC-SHA-256 — RFC 4231 TC1–4, 6, 7 (`src/crypto/kats.test.ts`) ×6
   - HMAC-SHA-512 — RFC 4231 TC1–2 ×2, HMAC-SHA-1 — RFC 2202 TC1–2 ×2
@@ -81,6 +104,14 @@ npm run test:a11y  # axe-core WCAG 2.1 AA gate, dark theme at desktop + 380px (n
   - JWS HS256 — RFC 7515 Appendix A.1 (`src/jwt/jwt.test.ts`) ×1
 - The remaining tests cover DER round-trips and strict fail-closed parsing, the X.509 validity state machine (inclusive bounds), the JWT/URL/replay/token verifiers, the fail-closed decision combinator, and the specific "system fails, primitive holds" outcomes each panel demonstrates.
 - **Accessibility gate:** `@axe-core/playwright` scans every driven state in the supported **dark** theme at desktop and 380 px for zero WCAG 2.1 A/AA violations (`e2e/a11y.spec.ts`); the GitHub Pages deploy is blocked if it fails.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 16 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
+
 
 ## Performance
 

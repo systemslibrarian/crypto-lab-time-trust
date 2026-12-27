@@ -10,6 +10,7 @@ import { renderReplayPanel } from './ui/replayPanel';
 import { trackExhibitStrip } from './ui/strip';
 import { renderTotpPanel } from './ui/totpPanel';
 import { renderUrlPanel } from './ui/urlPanel';
+import { mountTimeTrustChallenge } from './student-challenge';
 
 async function main(): Promise<void> {
   const scenario = await buildScenario();
@@ -26,6 +27,7 @@ async function main(): Promise<void> {
 }
 
 trackExhibitStrip();
+mountTimeTrustChallenge(document.getElementById('challenge')!);
 
 void main().catch((err) => {
   byId('clock-panel-body').textContent = `Failed to initialize the lab: ${String(err)}`;

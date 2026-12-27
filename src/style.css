@@ -785,6 +785,46 @@ body {
 
 /* ---------- the end of the page: Further reading, Related demos, the verse ---------- */
 
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
+   they point at this lab's own colours. */
+.cl-hero + .challenge-callout { margin: 0 0 1.25rem; border: 1px solid var(--accent-text); background: var(--panel); }
+.cl-hero + .challenge-callout a { color: var(--accent-text); font-weight: 700; }
+#challenge {
+  --student-accent: var(--accent-text);
+  --student-accent-hover: #8fdcee;
+  --student-accent-ink: var(--bg);
+  --student-bg: var(--bg);
+  --student-bg-raised: #152229;
+  --student-surface: var(--panel);
+  --student-surface-2: var(--panel-2);
+  --student-surface-3: #20333d;
+  --student-border: var(--ctl-border);
+  --student-border-strong: #7597a6;
+  --student-text: var(--text);
+  --student-text-dim: #c5d8df;
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: #152229;
+  --student-ok: var(--ok-text);
+  --student-ok-bg: #10291d;
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warn-text);
+  --student-warning-bg: #2d2612;
+  --student-alarm: var(--bad-text);
+  --student-alarm-bg: #351b1a;
+  --student-alarm-ink: var(--text);
+  --student-mono: ui-monospace, Menlo, Consolas, monospace;
+  --student-display: system-ui, Arial, sans-serif;
+  scroll-margin-top: 5rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+}
+#challenge details { padding: .8rem 1rem; }
+#challenge #student-trace { max-height: 20rem; overflow-y: auto; }
+
 #further-reading,
 .related-demos,
 .scripture-footer { box-sizing: border-box; }

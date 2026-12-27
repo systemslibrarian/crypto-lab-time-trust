@@ -1,0 +1,56 @@
+{
+ "about": "Checks with answers worked out by hand. The page and the kit both have to reproduce them. All times are seconds after 12:00:00 UTC on 15 July 2026.",
+ "scenes": [
+  {
+   "why": "The edges. A certificate still counts in the second of not_after. A JWT no longer counts in the second of exp.",
+   "scene": {
+    "true_time": 36000,
+    "checks": [
+     {"name": "C1", "kind": "certificate", "clock_skew": 60, "not_before": 20000, "not_after": 36060},
+     {"name": "C2", "kind": "certificate", "clock_skew": 65, "not_before": 20000, "not_after": 36060},
+     {"name": "C3", "kind": "certificate", "clock_skew": -60, "not_before": 35940, "not_after": 60000},
+     {"name": "C4", "kind": "certificate", "clock_skew": -65, "not_before": 35940, "not_after": 60000},
+     {"name": "C5", "kind": "jwt", "clock_skew": 60, "leeway": 0, "nbf": 35000, "exp": 36060},
+     {"name": "C6", "kind": "jwt", "clock_skew": 60, "leeway": 0, "nbf": 35000, "exp": 36061},
+     {"name": "C7", "kind": "jwt", "clock_skew": -60, "leeway": 0, "nbf": 35940, "exp": 37000},
+     {"name": "C8", "kind": "jwt", "clock_skew": -60, "leeway": 0, "nbf": 35941, "exp": 37000}
+    ]
+   },
+   "accepted": [true, false, true, false, false, true, true, false]
+  },
+  {
+   "why": "One JWT that ends at 40000. Leeway helps a fast clock by exactly that number of seconds, at both ends.",
+   "scene": {
+    "true_time": 39950,
+    "checks": [
+     {"name": "C1", "kind": "jwt", "clock_skew": 5, "leeway": 0, "nbf": 39000, "exp": 40000},
+     {"name": "C2", "kind": "jwt", "clock_skew": 90, "leeway": 0, "nbf": 39000, "exp": 40000},
+     {"name": "C3", "kind": "jwt", "clock_skew": 90, "leeway": 45, "nbf": 39000, "exp": 40000},
+     {"name": "C4", "kind": "jwt", "clock_skew": 90, "leeway": 30, "nbf": 39000, "exp": 40000},
+     {"name": "C5", "kind": "jwt", "clock_skew": 95, "leeway": 45, "nbf": 39000, "exp": 40000},
+     {"name": "C6", "kind": "jwt", "clock_skew": -250, "leeway": 60, "nbf": 39760, "exp": 41000},
+     {"name": "C7", "kind": "jwt", "clock_skew": -250, "leeway": 45, "nbf": 39760, "exp": 41000},
+     {"name": "C8", "kind": "certificate", "clock_skew": 90, "not_before": 30000, "not_after": 40000}
+    ]
+   },
+   "accepted": [true, false, true, false, false, true, false, false]
+  },
+  {
+   "why": "TOTP compares time steps, not seconds. The true time 45000 is the first second of step 1500.",
+   "scene": {
+    "true_time": 45000,
+    "checks": [
+     {"name": "C1", "kind": "totp", "clock_skew": 5, "tolerance": 0, "phone_skew": 25},
+     {"name": "C2", "kind": "totp", "clock_skew": -5, "tolerance": 0, "phone_skew": 0},
+     {"name": "C3", "kind": "totp", "clock_skew": -5, "tolerance": 1, "phone_skew": 0},
+     {"name": "C4", "kind": "totp", "clock_skew": 55, "tolerance": 1, "phone_skew": 0},
+     {"name": "C5", "kind": "totp", "clock_skew": 60, "tolerance": 1, "phone_skew": 0},
+     {"name": "C6", "kind": "totp", "clock_skew": 120, "tolerance": 2, "phone_skew": 115},
+     {"name": "C7", "kind": "totp", "clock_skew": 85, "tolerance": 2, "phone_skew": 0},
+     {"name": "C8", "kind": "totp", "clock_skew": 85, "tolerance": 2, "phone_skew": -5}
+    ]
+   },
+   "accepted": [true, false, true, true, false, true, true, false]
+  }
+ ]
+}
