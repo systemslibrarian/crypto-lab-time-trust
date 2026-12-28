@@ -426,9 +426,10 @@ body {
   max-width: 26rem;
   accent-color: var(--accent);
 }
-.field input[type='text'],
-.field input[type='number'],
-.field select {
+/* The Challenge panel has a .field class of its own, so these controls leave it out. */
+.field input[type='text']:where(:not(#challenge *)),
+.field input[type='number']:where(:not(#challenge *)),
+.field select:where(:not(#challenge *)) {
   font: inherit;
   color: var(--text);
   background: var(--panel-2);
@@ -437,7 +438,7 @@ body {
   padding: 0.35rem 0.55rem;
   max-width: 12rem;
 }
-.field select {
+.field select:where(:not(#challenge *)) {
   appearance: none;
   padding-right: 1.7rem;
   background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
