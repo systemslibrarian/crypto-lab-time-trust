@@ -1,38 +1,38 @@
 {
-  "recordedAt": "2026-12-27T23:39:28.528Z",
+  "recordedAt": "2026-12-28T17:46:26.591Z",
   "testFile": "src/challenge",
   "sourceSha256": "1bbe0adc58bda7f2a09175d6a01ead993b1ede891bd2c26a972cb25e99147441",
-  "baselineArtifactSha256": "bb5a170a06fadfe3c9f8e63ff3bf32cb74fd50c4f67609cd9065af7f19bdbfd4",
-  "restoredArtifactSha256": "bb5a170a06fadfe3c9f8e63ff3bf32cb74fd50c4f67609cd9065af7f19bdbfd4",
+  "baselineArtifactSha256": "3dad766a9ed67123195100c2f6ac6f63f7471f81b1648282190c011a510af712",
+  "restoredArtifactSha256": "3dad766a9ed67123195100c2f6ac6f63f7471f81b1648282190c011a510af712",
   "mutations": [
     {
       "name": "a game with a wrong prediction is won",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "d8a1884bc79ed3e31b6e2d742d74245fa052db068b07d3fc066d08fbd0933b89",
+      "artifactSha256": "fb20480ab93a5270d7466d09142f80cdc85f35af462d833f1280fdaa3c1d123f",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a wrong prediction counts as right",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "2687da903fd6e06b71274442edc1ea8b024707f270efcc68fa454ef13c7d87aa",
+      "artifactSha256": "13b976e1b69de91b940507340e886878d3bff91b603141cb5d22cf2d915b4605",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "the lab checks with the true time",
       "file": "src/challenge/whose-clock-accepts.ts",
-      "artifactSha256": "00e0db1658ea36e1fb8714ff6c3722e70815f70e4b10612079d67b13b366344a",
+      "artifactSha256": "2083d4aef3bd4abde4a42d9a08888c15a3b399022cb85e8752511dbe4cfca4b6",
       "failedTest": "reproduces every check that was worked out by hand, with the real verifiers"
     },
     {
       "name": "the lab gives the JWT verifier no leeway",
       "file": "src/challenge/whose-clock-accepts.ts",
-      "artifactSha256": "a53ed729ac57cf8fd2dff7e0427dae2b872c7ac745c0e5dc6d568df54e53df0b",
+      "artifactSha256": "ccce396e67abdb3295f85a65f06490f34c34cb0d7fca73889044cafab686698c",
       "failedTest": "reproduces every check that was worked out by hand, with the real verifiers"
     },
     {
       "name": "the phone's own clock is not used",
       "file": "src/challenge/whose-clock-accepts.ts",
-      "artifactSha256": "cf34e6baf32ef2619766990c690eb4d3a1c32493fba94a4eb91902801f3e2de4",
+      "artifactSha256": "242003058ca5150b19bf31268c8554f976de1666e58f616280ed6e6e81262e13",
       "failedTest": "reproduces every check that was worked out by hand, with the real verifiers"
     }
   ],

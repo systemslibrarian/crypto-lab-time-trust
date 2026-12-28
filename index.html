@@ -292,7 +292,7 @@
 
       <section class="card" aria-labelledby="nodes-h" id="nodes-panel">
         <h2 id="nodes-h">6 · Distributed nodes, one token <span class="spec-tag">Ed25519</span></h2>
-        <p class="analog">Real-world analog: a "revoke this session in 5 minutes" that lands at a different real instant on every node — and never, on the node whose clock lags.</p>
+        <p class="analog">Real-world analog: a "revoke this session in 5 minutes" that lands at a different real instant on every node, and late on a node whose clock is slow.</p>
         <p class="card-intro">
           One Ed25519-signed token, three nodes, three independent clocks. Drag any node's skew and the
           accept/reject matrix shifts — while a running counter proves the signature was verified valid

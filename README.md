@@ -58,7 +58,7 @@ A game is won only when all answers agree with the lab. The lab computes no outc
 | Program | Predicted wins | Why |
 | --- | --- | --- |
 | The worked solution | every game | It adds the error to the true time, and then uses the rule of each kind: the edges of a certificate, the leeway of a JWT, and whole time steps for a TOTP code. |
-| The starter, which answers `False` for every check | none | In every game at least two checks accept. |
+| The starter, which answers `True` for every check | none | In every game at least two checks refuse. |
 | A program that uses the true time | none | Every game has a check in which the verifier's wrong clock decides otherwise. |
 | The best guess without the times | 1 in 187 | The answers are drawn first, and the 187 possible lists are equally likely. |
 
