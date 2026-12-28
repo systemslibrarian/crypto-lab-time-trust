@@ -47,7 +47,7 @@ At https://systemslibrarian.github.io/crypto-lab-time-trust/ you can drag one cl
 
 ## Challenge: Whose Clock Accepts?
 
-The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-time-trust/#challenge) lets students write and run Python in the page. It has one exercise, at beginner level.
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-time-trust/#challenge) lets students write and run Python in the page. It has one exercise, at intermediate level.
 
 | The program receives | It must return |
 | --- | --- |

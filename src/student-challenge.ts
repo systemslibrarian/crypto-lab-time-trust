@@ -6,7 +6,7 @@ import { createWhoseClockGame } from './challenge/whose-clock-accepts';
 export function mountTimeTrustChallenge(panel: HTMLElement): void {
   mountScenarioPanel(panel, {
     lab: 'time-trust',
-    level: 'Beginner',
+    level: 'Intermediate',
     goal: 'Predict which certificates, JWTs and TOTP codes are accepted by servers whose clocks are wrong.',
     intro:
       'Every credential in this game is genuine, and every signature is correct. Still, some servers refuse it and others accept it, because each server looks at its own clock. You know the true time and how wrong every clock is. Write the rules that these servers follow, and then let the lab run its real checks.',
